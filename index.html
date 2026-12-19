@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wedding Invitation | Jonaid &amp; Shusmita</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Playfair Display, Great Vibes, Cormorant Garamond -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            babyPink: '#FFD1DC',
+            softRose: '#F4C2C2',
+            blushIvory: '#FFF0F5',
+            petalPink: '#FCE4EC',
+            royalGold: '#D4AF37',
+            deepGold: '#AA8222',
+            champagneGold: '#F5E1A4',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'serif'],
+            script: ['"Great Vibes"', 'cursive'],
+            body: ['"Cormorant Garamond"', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* =========================================
+       Base & Scrollbar Styling
+    ========================================= */
+    :root {
+      --gold-grad: linear-gradient(135deg, #AA8222 0%, #D4AF37 35%, #F5E1A4 55%, #D4AF37 75%, #8F6B1A 100%);
+      --gold-text-grad: linear-gradient(135deg, #8F6B1A 0%, #D4AF37 38%, #EED58B 52%, #AA8222 78%, #8F6B1A 100%);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #FFF0F5 0%, #FCE4EC 45%, #F9DCE5 100%);
+      color: #5A3E44;
+      font-family: 'Cormorant Garamond', serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    body.curtain-closed {
+      overflow: hidden;
+    }
+
+    /* Gold foil gradient text */
+    .gold-text {
+      background: var(--gold-text-grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Shimmering gold border card */
+    .royal-card {
+      background: linear-gradient(160deg, rgba(255, 252, 253, 0.92) 0%, rgba(255, 240, 245, 0.88) 100%);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1.5px solid rgba(212, 175, 55, 0.55);
+      box-shadow:
+        0 20px 50px rgba(170, 130, 34, 0.12),
+        0 4px 18px rgba(244, 194, 194, 0.35),
+        inset 0 0 0 6px rgba(255, 255, 255, 0.5),
+        inset 0 0 0 7px rgba(212, 175, 55, 0.3);
+    }
+
+    /* =========================================
+       Royal Velvet Curtain Overlay
+    ========================================= */
+    #curtain-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      perspective: 1400px;
+      pointer-events: auto;
+      transition: opacity 0.6s ease 1.15s, visibility 0.6s ease 1.15s;
+    }
+
+    #curtain-overlay.opened {
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    /* Curtain Top Valance (Pelmet) */
+    .curtain-valance {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 54px;
+      z-index: 54;
+      background: linear-gradient(180deg, #9E4B63 0%, #C9768E 55%, #E7A1B3 100%);
+      border-bottom: 4px solid #D4AF37;
+      box-shadow: 0 10px 28px rgba(74, 24, 38, 0.35);
+      transition: transform 1.2s cubic-bezier(0.7, 0, 0.25, 1) 0.1s;
+    }
+
+    .curtain-valance::after {
+      content: '';
+      position: absolute;
+      inset: auto 0 -10px 0;
+      height: 10px;
+      background: repeating-linear-gradient(
+        90deg,
+        #D4AF37 0px,
+        #F5E1A4 6px,
+        #AA8222 12px,
+        transparent 12px,
+        transparent 18px
+      );
+      opacity: 0.9;
+    }
+
+    #curtain-overlay.opened .curtain-valance {
+      transform: translateY(-130%);
+    }
+
+    .curtain-panel {
+      position: relative;
+      width: 50%;
+      height: 100%;
+      overflow: hidden;
+      transition: transform 1.55s cubic-bezier(0.77, 0, 0.175, 1);
+      will-change: transform;
+      transform-style: preserve-3d;
+    }
+
+    /* Rich baby-pink / rose velvet pleated folds */
+    .curtain-left {
+      transform-origin: left center;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          #B85D77 0px,
+          #D98DA3 26px,
+          #F4C2C2 54px,
+          #E8A5B8 78px,
+          #B85D77 104px
+        );
+      box-shadow:
+        inset -16px 0 36px rgba(82, 24, 42, 0.45),
+        8px 0 28px rgba(82, 24, 42, 0.3);
+    }
+
+    .curtain-right {
+      transform-origin: right center;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          #B85D77 0px,
+          #E8A5B8 26px,
+          #F4C2C2 54px,
+          #D98DA3 78px,
+          #B85D77 104px
+        );
+      box-shadow:
+        inset 16px 0 36px rgba(82, 24, 42, 0.45),
+        -8px 0 28px rgba(82, 24, 42, 0.3);
+    }
+
+    /* Velvet sheen & depth overlay */
+    .curtain-panel::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 50% 40%, rgba(255, 240, 245, 0.25) 0%, transparent 65%),
+        linear-gradient(180deg, rgba(84, 24, 42, 0.35) 0%, rgba(255, 209, 220, 0.08) 45%, rgba(84, 24, 42, 0.42) 100%);
+      pointer-events: none;
+    }
+
+    /* Golden inner trim border */
+    .curtain-left::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 10px;
+      background: linear-gradient(180deg, #AA8222, #F5E1A4, #D4AF37, #AA8222, #F5E1A4, #AA8222);
+      box-shadow: -2px 0 12px rgba(212, 175, 55, 0.7);
+    }
+
+    .curtain-right::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 10px;
+      background: linear-gradient(180deg, #AA8222, #F5E1A4, #D4AF37, #AA8222, #F5E1A4, #AA8222);
+      box-shadow: 2px 0 12px rgba(212, 175, 55, 0.7);
+    }
+
+    /* Golden Tassel Tiebacks */
+    .tassel {
+      position: absolute;
+      top: 52%;
+      width: 44px;
+      height: 110px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      pointer-events: none;
+      filter: drop-shadow(0 6px 10px rgba(74, 24, 38, 0.4));
+    }
+
+    .curtain-left .tassel {
+      right: 18px;
+    }
+
+    .curtain-right .tassel {
+      left: 18px;
+    }
+
+    /* Curtain open animation */
+    #curtain-overlay.opened .curtain-left {
+      transform: translateX(-102%) rotateY(14deg);
+    }
+
+    #curtain-overlay.opened .curtain-right {
+      transform: translateX(102%) rotateY(-14deg);
+    }
+
+    /* Center Wax-Seal / Medallion Button */
+    #seal-container {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      transition: opacity 0.45s ease, transform 0.55s ease;
+    }
+
+    #curtain-overlay.opened #seal-container {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(1.22);
+      pointer-events: none;
+    }
+
+    .seal-btn {
+      position: relative;
+      width: 172px;
+      height: 172px;
+      border-radius: 9999px;
+      background: var(--gold-grad);
+      padding: 6px;
+      cursor: pointer;
+      box-shadow:
+        0 18px 45px rgba(74, 24, 38, 0.45),
+        0 0 0 6px rgba(255, 240, 245, 0.35),
+        0 0 38px rgba(245, 225, 164, 0.65);
+      animation: sealFloat 3.2s ease-in-out infinite;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .seal-btn:hover {
+      transform: scale(1.06);
+      box-shadow:
+        0 22px 52px rgba(74, 24, 38, 0.52),
+        0 0 0 8px rgba(255, 240, 245, 0.5),
+        0 0 48px rgba(245, 225, 164, 0.9);
+    }
+
+    .seal-btn:active {
+      transform: scale(0.98);
+    }
+
+    .seal-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 30% 25%, #FFF8FA 0%, #FCE4EC 48%, #F4C2C2 100%);
+      border: 2px dashed rgba(170, 130, 34, 0.7);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Shimmer sweep across seal */
+    .seal-inner::before {
+      content: '';
+      position: absolute;
+      top: -60%;
+      left: -60%;
+      width: 220%;
+      height: 220%;
+      background: linear-gradient(
+        120deg,
+        transparent 38%,
+        rgba(255, 255, 255, 0.65) 50%,
+        transparent 62%
+      );
+      animation: shimmerSweep 3.8s infinite;
+    }
+
+    @keyframes sealFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+
+    @keyframes shimmerSweep {
+      0% { transform: translateX(-60%) translateY(-20%) rotate(15deg); }
+      100% { transform: translateX(60%) translateY(20%) rotate(15deg); }
+    }
+
+    /* =========================================
+       Floating Petals & Gold Dust Canvas
+    ========================================= */
+    #particles-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* =========================================
+       Main Content Scroll Reveal
+    ========================================= */
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =========================================
+       Music Toggle Sound Waves
+    ========================================= */
+    .sound-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 2.5px;
+      height: 14px;
+    }
+
+    .sound-bar {
+      width: 2.5px;
+      background: #AA8222;
+      border-radius: 2px;
+      height: 4px;
+      transition: height 0.2s ease;
+    }
+
+    .playing .sound-bar:nth-child(1) { animation: barBounce 0.9s ease-in-out infinite 0s; }
+    .playing .sound-bar:nth-child(2) { animation: barBounce 0.9s ease-in-out infinite 0.2s; }
+    .playing .sound-bar:nth-child(3) { animation: barBounce 0.9s ease-in-out infinite 0.4s; }
+    .playing .sound-bar:nth-child(4) { animation: barBounce 0.9s ease-in-out infinite 0.1s; }
+
+    @keyframes barBounce {
+      0%, 100% { height: 4px; }
+      50% { height: 14px; }
+    }
+
+    /* Golden gradient buttons */
+    .btn-gold {
+      background: var(--gold-grad);
+      color: #3D2707;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      box-shadow: 0 8px 22px rgba(170, 130, 34, 0.28);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(170, 130, 34, 0.4);
+      filter: brightness(1.04);
+    }
+
+    .btn-outline-gold {
+      background: rgba(255, 252, 253, 0.85);
+      color: #8F6B1A;
+      border: 1.5px solid #D4AF37;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .btn-outline-gold:hover {
+      background: #FFF0F5;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(212, 175, 55, 0.22);
+    }
+  </style>
+</head>
+<body class="curtain-closed">
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- =========================================================
+       ROYAL CURTAIN OPENING OVERLAY
+  ========================================================== -->
+  <div id="curtain-overlay" aria-label="Royal Wedding Curtain">
+    <!-- Top Valance -->
+    <div class="curtain-valance flex items-center justify-center">
+      <p class="font-serif text-xs sm:text-sm tracking-[0.28em] uppercase text-champagneGold drop-shadow">
+        The Wedding Celebration
+      </p>
+    </div>
+
+    <!-- Left Velvet Curtain -->
+    <div class="curtain-panel curtain-left">
+      <div class="tassel" aria-hidden="true">
+        <svg viewBox="0 0 44 110" class="w-full h-full">
+          <defs>
+            <linearGradient id="tasselGoldL" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#8F6B1A" />
+              <stop offset="45%" stop-color="#F5E1A4" />
+              <stop offset="100%" stop-color="#AA8222" />
+            </linearGradient>
+          </defs>
+          <path d="M22 0 L22 30" stroke="url(#tasselGoldL)" stroke-width="4" />
+          <circle cx="22" cy="34" r="9" fill="url(#tasselGoldL)" />
+          <rect x="14" y="42" width="16" height="6" rx="3" fill="#8F6B1A" />
+          <path d="M13 48 L31 48 L37 104 Q22 110 7 104 Z" fill="url(#tasselGoldL)" />
+          <line x1="17" y1="50" x2="14" y2="103" stroke="#8F6B1A" stroke-width="1" opacity="0.55" />
+          <line x1="22" y1="50" x2="22" y2="106" stroke="#8F6B1A" stroke-width="1" opacity="0.55" />
+          <line x1="27" y1="50" x2="30" y2="103" stroke="#8F6B1A" stroke-width="1" opacity="0.55" />
+        </svg>
+      </div>
+    </div>
+
+    <!-- Right Velvet Curtain -->
+    <div class="curtain-panel curtain-right">
+      <div class="tassel" aria-hidden="true">
+        <svg viewBox="0 0 44 110" class="w-full h-full">
+          <defs>
+            <linearGradient id="tasselGoldR" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#8F6B1A" />
+              <stop offset="45%" stop-color="#F5E1A4" />
+              <stop offset="100%" stop-color="#AA8222" />
+            </linearGradient>
+          </defs>
+          <path d="M22 0 L22 30" stroke="url(#tasselGoldR)" stroke-width="4" />
+          <circle cx="22" cy="34" r="9" fill="url(#tasselGoldR)" />
+          <rect x="14" y="42" width="16" height="6" rx="3" fill="#8F6B1A" />
+          <path d="M13 48 L31 48 L37 104 Q22 110 7 104 Z" fill="url(#tasselGoldR)" />
+          <line x1="17" y1="50" x2="14" y2="103" stroke="#8F6B1A" stroke-width="1" opacity="0.55" />
+          <line x1="22" y1="50" x2="22" y2="106" stroke="#8F6B1A" stroke-width="1" opacity="0.55" />
+          <line x1="27" y1="50" x2="30" y2="103" stroke="#8F6B1A" stroke-width="1" opacity="0.55" />
+        </svg>
+      </div>
+    </div>
+
+    <!-- Center Ornate Medallion / Wax-Seal Button -->
+    <div id="seal-container">
+      <div class="text-center mb-1">
+        <p class="font-script text-3xl sm:text-4xl text-white drop-shadow-[0_2px_10px_rgba(82,24,42,0.55)]">
+          You are cordially invited
+        </p>
+      </div>
+      <button
+        id="open-invitation-btn"
+        type="button"
+        class="seal-btn focus:outline-none focus:ring-4 focus:ring-champagneGold/70"
+        aria-label="Open Wedding Invitation"
+      >
+        <div class="seal-inner">
+          <span class="font-script text-4xl sm:text-5xl gold-text leading-none mt-1">J &amp; S</span>
+          <span class="w-16 h-[1px] bg-gradient-to-r from-transparent via-royalGold to-transparent my-2"></span>
+          <span class="font-serif text-[11px] sm:text-xs font-semibold tracking-[0.18em] uppercase text-deepGold px-2 text-center">
+            Open Invitation
+          </span>
+        </div>
+      </button>
+      <p class="font-body text-base sm:text-lg text-white/95 tracking-wider drop-shadow">
+        Tap the golden seal to unveil
+      </p>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       FLOATING MUSIC TOGGLE BUTTON
+  ========================================================== -->
+  <button
+    id="music-toggle-btn"
+    type="button"
+    class="fixed bottom-5 right-5 z-40 flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-blushIvory/90 backdrop-blur-md border border-royalGold/70 shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300"
+    aria-label="Toggle Background Music"
+    title="Play / Mute Music"
+  >
+    <div class="sound-bars" id="sound-bars">
+      <span class="sound-bar"></span>
+      <span class="sound-bar"></span>
+      <span class="sound-bar"></span>
+      <span class="sound-bar"></span>
+    </div>
+    <span id="music-label" class="font-serif text-xs uppercase tracking-widest text-deepGold font-semibold">
+      Music Off
+    </span>
+  </button>
+
+  <!-- =========================================================
+       MAIN INVITATION CONTENT
+  ========================================================== -->
+  <main class="relative z-10 w-full max-w-4xl mx-auto px-4 sm:px-6 py-10 sm:py-16">
+    <div class="royal-card rounded-3xl px-6 sm:px-12 md:px-16 py-12 sm:py-16 text-center relative overflow-hidden">
+      <!-- Ornamental Corner Flourishes (SVG) -->
+      <svg class="absolute top-3 left-3 w-16 h-16 sm:w-24 sm:h-24 text-royalGold/60 pointer-events-none" viewBox="0 0 100 100" fill="none">
+        <path d="M8 92 V28 Q8 8 28 8 H92" stroke="currentColor" stroke-width="2" />
+        <path d="M18 82 V32 Q18 18 32 18 H82" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" />
+        <circle cx="28" cy="28" r="3" fill="currentColor" />
+        <path d="M10 10 L24 24" stroke="currentColor" stroke-width="1.5" />
+      </svg>
+      <svg class="absolute top-3 right-3 w-16 h-16 sm:w-24 sm:h-24 text-royalGold/60 pointer-events-none -scale-x-100" viewBox="0 0 100 100" fill="none">
+        <path d="M8 92 V28 Q8 8 28 8 H92" stroke="currentColor" stroke-width="2" />
+        <path d="M18 82 V32 Q18 18 32 18 H82" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" />
+        <circle cx="28" cy="28" r="3" fill="currentColor" />
+        <path d="M10 10 L24 24" stroke="currentColor" stroke-width="1.5" />
+      </svg>
+      <svg class="absolute bottom-3 left-3 w-16 h-16 sm:w-24 sm:h-24 text-royalGold/60 pointer-events-none -scale-y-100" viewBox="0 0 100 100" fill="none">
+        <path d="M8 92 V28 Q8 8 28 8 H92" stroke="currentColor" stroke-width="2" />
+        <path d="M18 82 V32 Q18 18 32 18 H82" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" />
+        <circle cx="28" cy="28" r="3" fill="currentColor" />
+        <path d="M10 10 L24 24" stroke="currentColor" stroke-width="1.5" />
+      </svg>
+      <svg class="absolute bottom-3 right-3 w-16 h-16 sm:w-24 sm:h-24 text-royalGold/60 pointer-events-none scale-[-1]" viewBox="0 0 100 100" fill="none">
+        <path d="M8 92 V28 Q8 8 28 8 H92" stroke="currentColor" stroke-width="2" />
+        <path d="M18 82 V32 Q18 18 32 18 H82" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" />
+        <circle cx="28" cy="28" r="3" fill="currentColor" />
+        <path d="M10 10 L24 24" stroke="currentColor" stroke-width="1.5" />
+      </svg>
+
+      <!-- Header / Bismillah & Welcome Line -->
+      <header class="reveal mb-8 sm:mb-10">
+        <p class="font-body text-2xl sm:text-3xl text-deepGold/90 mb-3 tracking-wide">
+          بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+        </p>
+        <div class="flex items-center justify-center gap-3 mb-6">
+          <span class="h-[1px] w-14 sm:w-24 bg-gradient-to-r from-transparent to-royalGold"></span>
+          <svg class="w-5 h-5 text-royalGold" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z" />
+          </svg>
+          <span class="h-[1px] w-14 sm:w-24 bg-gradient-to-l from-transparent to-royalGold"></span>
+        </div>
+        <p class="font-serif text-xs sm:text-sm uppercase tracking-[0.26em] text-deepGold font-semibold mb-3">
+          Royal Wedding Invitation
+        </p>
+        <p class="font-body text-xl sm:text-2xl italic text-[#6D4C53] max-w-2xl mx-auto leading-relaxed">
+          Together with their families, joyfully invite you to celebrate the wedding of
+        </p>
+      </header>
+
+      <!-- Couple's Names Section -->
+      <section class="reveal my-8 sm:my-12">
+        <div class="flex flex-col items-center gap-6 sm:gap-8">
+          <!-- Groom -->
+          <div class="space-y-1.5">
+            <p class="font-serif text-[11px] sm:text-xs uppercase tracking-[0.25em] text-deepGold/90">
+              The Groom
+            </p>
+            <h1 class="font-script text-6xl sm:text-7xl md:text-8xl gold-text leading-tight px-2">
+              Jonaid
+            </h1>
+            <p class="font-body text-lg sm:text-xl text-[#63444B]">
+              Son of <span class="font-semibold text-[#4D3036]">Jahirul Islam</span> &amp;
+              <span class="font-semibold text-[#4D3036]">Shamsun Nahar</span>
+            </p>
+          </div>
+
+          <!-- Ampersand Divider -->
+          <div class="flex items-center justify-center gap-4 w-full max-w-xs">
+            <span class="h-[1px] flex-1 bg-gradient-to-r from-transparent to-royalGold/80"></span>
+            <span class="font-script text-5xl sm:text-6xl gold-text leading-none">&amp;</span>
+            <span class="h-[1px] flex-1 bg-gradient-to-l from-transparent to-royalGold/80"></span>
+          </div>
+
+          <!-- Bride -->
+          <div class="space-y-1.5">
+            <p class="font-serif text-[11px] sm:text-xs uppercase tracking-[0.25em] text-deepGold/90">
+              The Bride
+            </p>
+            <h1 class="font-script text-6xl sm:text-7xl md:text-8xl gold-text leading-tight px-2">
+              Shusmita
+            </h1>
+            <p class="font-body text-lg sm:text-xl text-[#63444B]">
+              Daughter of <span class="font-semibold text-[#4D3036]">Humayun Khan</span> &amp;
+              <span class="font-semibold text-[#4D3036]">Rahima Akter</span>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Decorative Floral Divider -->
+      <div class="reveal flex items-center justify-center gap-3 my-10">
+        <span class="h-[1px] w-20 sm:w-32 bg-gradient-to-r from-transparent to-royalGold"></span>
+        <svg class="w-7 h-7 text-royalGold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+          <path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z" fill="#FFD1DC" />
+        </svg>
+        <span class="h-[1px] w-20 sm:w-32 bg-gradient-to-l from-transparent to-royalGold"></span>
+      </div>
+
+      <!-- Live Countdown Timer -->
+      <section class="reveal my-8 sm:my-10">
+        <p class="font-serif text-xs sm:text-sm uppercase tracking-[0.25em] text-deepGold font-semibold mb-5">
+          Counting Down to the Big Day
+        </p>
+        <div
+          id="countdown"
+          class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-5 max-w-2xl mx-auto"
+          aria-live="polite"
+        >
+          <div class="rounded-2xl bg-white/75 border border-royalGold/45 shadow-sm px-4 py-4 sm:py-5">
+            <div id="cd-days" class="font-serif text-3xl sm:text-4xl font-bold gold-text">00</div>
+            <div class="font-serif text-[11px] uppercase tracking-[0.2em] text-deepGold/80 mt-1">Days</div>
+          </div>
+          <div class="rounded-2xl bg-white/75 border border-royalGold/45 shadow-sm px-4 py-4 sm:py-5">
+            <div id="cd-hours" class="font-serif text-3xl sm:text-4xl font-bold gold-text">00</div>
+            <div class="font-serif text-[11px] uppercase tracking-[0.2em] text-deepGold/80 mt-1">Hours</div>
+          </div>
+          <div class="rounded-2xl bg-white/75 border border-royalGold/45 shadow-sm px-4 py-4 sm:py-5">
+            <div id="cd-minutes" class="font-serif text-3xl sm:text-4xl font-bold gold-text">00</div>
+            <div class="font-serif text-[11px] uppercase tracking-[0.2em] text-deepGold/80 mt-1">Minutes</div>
+          </div>
+          <div class="rounded-2xl bg-white/75 border border-royalGold/45 shadow-sm px-4 py-4 sm:py-5">
+            <div id="cd-seconds" class="font-serif text-3xl sm:text-4xl font-bold gold-text">00</div>
+            <div class="font-serif text-[11px] uppercase tracking-[0.2em] text-deepGold/80 mt-1">Seconds</div>
+          </div>
+        </div>
+        <p id="countdown-message" class="hidden font-script text-3xl gold-text mt-4">
+          Today is the blessed wedding day!
+        </p>
+      </section>
+
+      <!-- Event Details Card -->
+      <section class="reveal my-10 sm:my-12">
+        <div class="rounded-2xl bg-gradient-to-br from-white/85 via-blushIvory/90 to-petalPink/75 border border-royalGold/55 p-6 sm:p-10 shadow-inner max-w-2xl mx-auto">
+          <h2 class="font-serif text-xl sm:text-2xl uppercase tracking-[0.2em] text-deepGold font-semibold mb-6">
+            Wedding Ceremony
+          </h2>
+
+          <div class="space-y-6 text-left sm:text-center">
+            <!-- Date -->
+            <div class="flex sm:flex-col items-start sm:items-center gap-4 sm:gap-2">
+              <div class="w-11 h-11 rounded-full bg-blushIvory border border-royalGold/60 flex items-center justify-center shrink-0 shadow-sm">
+                <svg class="w-5 h-5 text-deepGold" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <rect x="3" y="4" width="18" height="18" rx="3" />
+                  <path d="M16 2v4M8 2v4M3 10h18" />
+                </svg>
+              </div>
+              <div>
+                <p class="font-serif text-[11px] uppercase tracking-[0.2em] text-deepGold/80">Date</p>
+                <p class="font-body text-xl sm:text-2xl font-semibold text-[#4D3036]">
+                  Sunday, 29th December 2026
+                </p>
+              </div>
+            </div>
+
+            <!-- Time -->
+            <div class="flex sm:flex-col items-start sm:items-center gap-4 sm:gap-2">
+              <div class="w-11 h-11 rounded-full bg-blushIvory border border-royalGold/60 flex items-center justify-center shrink-0 shadow-sm">
+                <svg class="w-5 h-5 text-deepGold" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 7v5l3 2" stroke-linecap="round" />
+                </svg>
+              </div>
+              <div>
+                <p class="font-serif text-[11px] uppercase tracking-[0.2em] text-deepGold/80">Time</p>
+                <p class="font-body text-xl sm:text-2xl font-semibold text-[#4D3036]">
+                  1:30 PM – 3:30 PM
+                </p>
+              </div>
+            </div>
+
+            <!-- Venue -->
+            <div class="flex sm:flex-col items-start sm:items-center gap-4 sm:gap-2">
+              <div class="w-11 h-11 rounded-full bg-blushIvory border border-royalGold/60 flex items-center justify-center shrink-0 shadow-sm">
+                <svg class="w-5 h-5 text-deepGold" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path d="M12 21s-7-5.4-7-11a7 7 0 1 1 14 0c0 5.6-7 11-7 11z" />
+                  <circle cx="12" cy="10" r="2.5" />
+                </svg>
+              </div>
+              <div>
+                <p class="font-serif text-[11px] uppercase tracking-[0.2em] text-deepGold/80">Venue</p>
+                <p class="font-body text-xl sm:text-2xl font-semibold text-[#4D3036]">
+                  Groom House
+                </p>
+                <p class="font-body text-lg sm:text-xl text-[#63444B] leading-snug mt-0.5">
+                  Binodbari Mankun, Muktagacha, ,<br class="hidden sm:inline" />
+                  Mymensingh.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Action Buttons -->
+          <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+            <a
+              href="https://maps.app.goo.gl/HASnF5YuQxYbws9r9"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-gold w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full font-serif text-xs sm:text-sm uppercase"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M12 21s-7-5.4-7-11a7 7 0 1 1 14 0c0 5.6-7 11-7 11z" />
+                <circle cx="12" cy="10" r="2.5" />
+              </svg>
+              View Location on Google Maps
+            </a>
+
+            <button
+              id="add-calendar-btn"
+              type="button"
+              class="btn-outline-gold w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full font-serif text-xs sm:text-sm uppercase"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <rect x="3" y="4" width="18" height="18" rx="3" />
+                <path d="M16 2v4M8 2v4M3 10h18M12 14v4M10 16h4" />
+              </svg>
+              Add to Calendar
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Warm Closing Message -->
+      <footer class="reveal mt-10 sm:mt-12 space-y-6">
+        <div class="max-w-xl mx-auto">
+          <p class="font-body text-xl sm:text-2xl italic text-[#63444B] leading-relaxed">
+            “Your gracious presence and heartfelt prayers will be the greatest blessing as we begin this beautiful new chapter of our lives together.”
+          </p>
+          <p class="font-script text-4xl sm:text-5xl gold-text mt-4">
+            Jonaid &amp; Shusmita
+          </p>
+        </div>
+
+        <div class="pt-4 border-t border-royalGold/30 flex flex-col items-center gap-3">
+          <button
+            id="replay-curtain-btn"
+            type="button"
+            class="btn-outline-gold inline-flex items-center gap-2 px-5 py-2.5 rounded-full font-serif text-xs uppercase"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M3 3v5h5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            Replay Curtain
+          </button>
+          <p class="font-body text-sm text-deepGold/75">
+            27 December 2026 • Dhaka, Bangladesh
+          </p>
+        </div>
+      </footer>
+    </div>
+  </main>
+
+  <script>
+    /* =========================================================
+      MUSIC PLAYER (music.mpeg)
+===================================================== */
+const MusicBox = (() => {
+  let audio = null;
+  let isPlaying = false;
+
+  function initAudio() {
+    if (!audio) {
+      audio = new Audio('music.mpeg');
+      audio.loop = true;
+      audio.preload = 'auto';
+    }
+  }
+
+  function start() {
+    initAudio();
+    if (isPlaying) return;
+    const playPromise = audio.play();
+    if (playPromise !== undefined) {
+      playPromise.then(() => {
+        isPlaying = true;
+        updateUI();
+      }).catch((err) => {
+        console.warn('Music playback failed:', err);
+        isPlaying = false;
+        updateUI();
+      });
+    } else {
+      isPlaying = true;
+      updateUI();
+    }
+  }
+
+  function stop() {
+    if (audio) {
+      audio.pause();
+      audio.currentTime = 0;
+    }
+    isPlaying = false;
+    updateUI();
+  }
+
+  function toggle() {
+    if (isPlaying) stop();
+    else start();
+  }
+
+  function updateUI() {
+    const btn = document.getElementById('music-toggle-btn');
+    const label = document.getElementById('music-label');
+    const bars = document.getElementById('sound-bars');
+    if (!btn || !label || !bars) return;
+    if (isPlaying) {
+      bars.classList.add('playing');
+      label.textContent = 'Music On';
+    } else {
+      bars.classList.remove('playing');
+      label.textContent = 'Music Off';
+    }
+  }
+
+  return { start, stop, toggle };
+})();
+    /* =========================================================
+       2. FLOATING BABY-PINK PETALS & GOLD DUST CANVAS
+    ========================================================== */
+    const canvas = document.getElementById('particles-canvas');
+    const cctx = canvas.getContext('2d');
+    let particles = [];
+    let animationStarted = false;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    function createParticle(burst = false) {
+      const isPetal = Math.random() > 0.42;
+      return {
+        x: Math.random() * canvas.width,
+        y: burst ? Math.random() * canvas.height : -20,
+        size: isPetal ? Math.random() * 7 + 5 : Math.random() * 2.5 + 1.2,
+        speedY: isPetal ? Math.random() * 1.1 + 0.55 : Math.random() * 0.7 + 0.25,
+        speedX: Math.random() * 1.0 - 0.5,
+        rotation: Math.random() * Math.PI * 2,
+        rotSpeed: (Math.random() - 0.5) * 0.03,
+        opacity: isPetal ? Math.random() * 0.45 + 0.35 : Math.random() * 0.6 + 0.3,
+        type: isPetal ? 'petal' : 'sparkle',
+        color: isPetal
+          ? ['#FFD1DC', '#F4C2C2', '#FCE4EC', '#F9BACB'][Math.floor(Math.random() * 4)]
+          : ['#D4AF37', '#F5E1A4', '#AA8222'][Math.floor(Math.random() * 3)],
+      };
+    }
+
+    function initParticles(count = 55) {
+      particles = [];
+      for (let i = 0; i < count; i++) {
+        particles.push(createParticle(true));
+      }
+    }
+
+    function drawParticles() {
+      cctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      for (let p of particles) {
+        p.y += p.speedY;
+        p.x += p.speedX + Math.sin(p.y * 0.012) * 0.35;
+        p.rotation += p.rotSpeed;
+
+        if (p.y > canvas.height + 24) {
+          Object.assign(p, createParticle(false));
+        }
+
+        cctx.save();
+        cctx.translate(p.x, p.y);
+        cctx.rotate(p.rotation);
+        cctx.globalAlpha = p.opacity;
+
+        if (p.type === 'petal') {
+          cctx.fillStyle = p.color;
+          cctx.beginPath();
+          cctx.ellipse(0, 0, p.size, p.size * 0.58, 0, 0, Math.PI * 2);
+          cctx.fill();
+        } else {
+          cctx.fillStyle = p.color;
+          cctx.beginPath();
+          cctx.arc(0, 0, p.size, 0, Math.PI * 2);
+          cctx.fill();
+        }
+        cctx.restore();
+      }
+
+      requestAnimationFrame(drawParticles);
+    }
+
+    function startParticles() {
+      if (animationStarted) return;
+      animationStarted = true;
+      resizeCanvas();
+      initParticles(60);
+      drawParticles();
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+
+    /* =========================================================
+       3. CURTAIN OPENING & REPLAY LOGIC
+    ========================================================== */
+    const curtainOverlay = document.getElementById('curtain-overlay');
+    const openBtn = document.getElementById('open-invitation-btn');
+    const replayBtn = document.getElementById('replay-curtain-btn');
+    const musicToggleBtn = document.getElementById('music-toggle-btn');
+
+    function revealContent() {
+      const items = document.querySelectorAll('.reveal');
+      items.forEach((el, idx) => {
+        setTimeout(() => {
+          el.classList.add('visible');
+        }, 350 + idx * 140);
+      });
+    }
+
+    openBtn.addEventListener('click', () => {
+      curtainOverlay.classList.add('opened');
+      document.body.classList.remove('curtain-closed');
+      startParticles();
+      MusicBox.start();
+      revealContent();
+    });
+
+    replayBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      setTimeout(() => {
+        curtainOverlay.classList.remove('opened');
+        document.body.classList.add('curtain-closed');
+      }, 300);
+    });
+
+    musicToggleBtn.addEventListener('click', () => {
+      MusicBox.toggle();
+    });
+
+    /* =========================================================
+       4. LIVE COUNTDOWN TIMER (Sunday, 27 Dec 2026, 1:30 PM BST)
+    ========================================================== */
+    const weddingDate = new Date('2026-12-29T13:30:00+06:00').getTime();
+
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = weddingDate - now;
+
+      const daysEl = document.getElementById('cd-days');
+      const hoursEl = document.getElementById('cd-hours');
+      const minsEl = document.getElementById('cd-minutes');
+      const secsEl = document.getElementById('cd-seconds');
+      const msgEl = document.getElementById('countdown-message');
+
+      if (diff <= 0) {
+        daysEl.textContent = '00';
+        hoursEl.textContent = '00';
+        minsEl.textContent = '00';
+        secsEl.textContent = '00';
+        if (msgEl) msgEl.classList.remove('hidden');
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      daysEl.textContent = String(days).padStart(2, '0');
+      hoursEl.textContent = String(hours).padStart(2, '0');
+      minsEl.textContent = String(mins).padStart(2, '0');
+      secsEl.textContent = String(secs).padStart(2, '0');
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    /* =========================================================
+       5. ADD TO CALENDAR (.ics FILE DOWNLOAD)
+    ========================================================== */
+    document.getElementById('add-calendar-btn').addEventListener('click', () => {
+      const icsContent = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Jonaid & Shusmita Wedding//EN',
+        'BEGIN:VEVENT',
+        'UID:jonaid-shusmita-wedding-2026@invitation',
+        'DTSTAMP:20261219T070000Z',
+        'DTSTART:20261227T073000Z',
+        'DTEND:20261227T093000Z',
+        'SUMMARY:Wedding Ceremony of Jonaid & Shusmita',
+        'DESCRIPTION:Together with their families\\, joyfully invite you to celebrate the wedding of Jonaid (Son of Jahirul Islam & Shamsun Nahar) and Shusmita (Daughter of Humayun Khan & Rahima Akter). Map: https://maps.app.goo.gl/HASnF5YuQxYbws9r9',
+        'LOCATION:Groom House\\, Binodbari Mankun\\, Muktagacha\\, Mymensingh',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Jonaid-and-Shusmita-Wedding.ics';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    });
+  </script>
+</body>
+</html>
